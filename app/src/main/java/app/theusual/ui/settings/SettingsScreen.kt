@@ -32,6 +32,7 @@ import app.theusual.ui.Go
 import app.theusual.ui.Home
 import app.theusual.ui.Language
 import app.theusual.ui.components.Chip
+import app.theusual.ui.components.CommunityLinks
 import app.theusual.ui.components.Field
 import app.theusual.ui.components.SectionTitle
 import app.theusual.ui.components.Segmented
@@ -91,6 +92,8 @@ fun SettingsScreen(h: Home, go: Go) {
                     else -> stringResource(R.string.s_lang_system)
                 }
             }, { Language.set(it) })
+            SectionTitle(stringResource(R.string.community))
+            CommunityLinks()
             SectionTitle(stringResource(R.string.s_about))
             Text(stringResource(R.string.s_about_text), style = UType.Muted)
             Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars).height(28.dp))

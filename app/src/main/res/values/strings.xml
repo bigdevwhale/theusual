@@ -192,4 +192,16 @@
     <string name="s_lang_system">System</string>
     <string name="s_about">About</string>
     <string name="s_about_text">The Usual is a diary of the cafés you keep coming back to, part of Stillcraft. No account, no ads, no analytics: the diary stays on the phone. The internet is used only for the map: its tiles from OpenStreetMap and one address lookup when you pick a café\'s place, and location only when you tap «I\'m here». Photos of café fronts are redrawn as sketches on the phone and only the sketch is kept. Fonts: Playfair Display, Caveat, Manrope and PT Mono (SIL Open Font License).</string>
+
+    <!-- Community: the StillCraft bot on Telegram -->
+    <string name="community">Community</string>
+    <string name="community_text">The app is made together with the people who use it. It all goes through the StillCraft bot on Telegram.</string>
+    <string name="community_bug">Report a bug</string>
+    <string name="community_bug_sub">what broke and how to repeat it</string>
+    <string name="community_idea">Suggest an idea</string>
+    <string name="community_idea_sub">a feature, a café detail, a stamp</string>
+    <string name="community_follow">Follow updates</string>
+    <string name="community_follow_sub">the bot writes when a version is out</string>
+    <string name="community_chat">StillCraft chat</string>
+    <string name="community_chat_sub">all the apps and people</string>
 </resources>

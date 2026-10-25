@@ -6,9 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
-## [Unreleased]
+## [1.0.1] - 2026-10-25
 
+### Added
+- Community links in settings: report a bug, suggest an idea or follow updates through the StillCraft bot on Telegram, and the StillCraft chat.
+
+### Changed
 - The privacy text names the one address lookup the map picker makes, not only the map tiles.
+
+<!-- tg skip -->
 
 ## [1.0.0] - 2026-10-21
 
