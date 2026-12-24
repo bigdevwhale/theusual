@@ -56,6 +56,22 @@ class RulesTest {
         assertEquals(Drink.LATTE, usual!!.second)
     }
 
+    /** What to try next time (#4) is struck out by a cup of it, in any case of letters, but not by one from before. */
+    @Test fun triedOnceItsCupIsWrittenDown() {
+        val c = Cafe(id = 1, name = "x", next = "Pumpkin latte", nextAt = 100)
+        fun cup(at: Long, what: String, cafe: Long = 1) = Visit(id = at, cafeId = cafe, at = at, what = what)
+        assertTrue(!Rules.tried(c, listOf(cup(50, "pumpkin latte"), cup(150, "latte"), cup(160, "pumpkin latte", cafe = 2))))
+        assertTrue(Rules.tried(c, listOf(cup(150, " pumpkin latte "))))
+        assertTrue(!Rules.tried(c.copy(next = ""), listOf(cup(150, ""))))
+    }
+
+    @Test fun theDrinkInAnOrder() {
+        val names = mapOf(Drink.LATTE to "Латте", Drink.AMERICANO to "Американо", Drink.FLAT_WHITE to "Флэт уайт", Drink.OTHER to "Другое")
+        assertEquals(Drink.AMERICANO, Rules.drinkIn("американо с брусникой и пихтой", names))
+        assertEquals(Drink.FLAT_WHITE, Rules.drinkIn("Флэт уайт на овсяном", names))
+        assertEquals(Drink.OTHER, Rules.drinkIn("айриш-кофе", names))
+    }
+
     @Test fun regularFromTheTenthCup() {
         assertTrue(!Rules.regular(9))
         assertTrue(Rules.regular(10))

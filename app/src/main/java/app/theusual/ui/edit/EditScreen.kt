@@ -210,6 +210,11 @@ fun EditScreen(id: Long, h: Home, go: Go) {
             Field(d.barista, { d = d.copy(barista = it) }, stringResource(R.string.f_barista))
             Text(stringResource(R.string.f_usual_sub), style = UType.Small, modifier = Modifier.padding(top = 6.dp, start = 4.dp))
 
+            SectionTitle(stringResource(R.string.f_besides))
+            Field(d.favourite, { d = d.copy(favourite = it) }, stringResource(R.string.f_favourite))
+            Spacer(Modifier.height(8.dp))
+            Field(d.next, { d = d.copy(next = it) }, stringResource(R.string.f_next))
+
             SectionTitle(stringResource(R.string.f_stamps))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Tag.entries.forEach { t -> Chip(T.tag(c, t), t in d.tags) { d = d.copy(tags = if (t in d.tags) d.tags - t else d.tags + t) } }
@@ -250,13 +255,14 @@ private fun pattern(p: Pattern) = stringResource(
 /** The form as a list of plain values, for saved state. */
 private val DraftSaver = Saver<CafeDraft, ArrayList<Any?>>(
     save = { d ->
-        arrayListOf(d.name, d.address, d.city, d.sub, d.pattern.name, d.palette, d.usual, d.usualDrink?.name, d.spot, d.barista, Tag.join(d.tags), d.story, d.sketch, d.lat, d.lon)
+        arrayListOf(d.name, d.address, d.city, d.sub, d.pattern.name, d.palette, d.usual, d.usualDrink?.name, d.spot, d.barista, Tag.join(d.tags), d.story, d.sketch, d.lat, d.lon, d.favourite, d.next)
     },
     restore = { l ->
         CafeDraft(
             name = l[0] as String, address = l[1] as String, city = l[2] as String, sub = l[3] as String, pattern = Pattern.of(l[4] as String),
             palette = l[5] as Int, usual = l[6] as String, usualDrink = Drink.of(l[7] as String?), spot = l[8] as String, barista = l[9] as String,
             tags = Tag.parse(l[10] as String), story = l[11] as String, sketch = l[12] as String?, lat = l[13] as Double?, lon = l[14] as Double?,
+            favourite = l[15] as String, next = l[16] as String,
         )
     },
 )

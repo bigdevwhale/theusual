@@ -56,6 +56,14 @@ object Rules {
         return v.what.trim() to v.drinkOf
     }
 
+    /** Whether what they meant to try has been tried: a cup of it, in the same words, after it was written down. */
+    fun tried(c: Cafe, visits: List<Visit>): Boolean =
+        c.next.isNotBlank() && visits.any { it.cafeId == c.id && it.at >= c.nextAt && it.what.trim().equals(c.next.trim(), ignoreCase = true) }
+
+    /** Which drink an order in free words is, by the [names] of the drinks: the longest one found («flat white» in «flat white on oat»). */
+    fun drinkIn(words: String, names: Map<Drink, String>): Drink =
+        names.filter { (d, n) -> d != Drink.OTHER && words.contains(n, ignoreCase = true) }.maxByOrNull { it.value.length }?.key ?: Drink.OTHER
+
     /**
      * Rings for a page: cups of the usual pile up around the spot, the others are scattered
      * around it. Positions come from the visit itself, so a page always looks the same.

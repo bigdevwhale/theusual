@@ -31,7 +31,7 @@ fun CupFromAbove(drink: Drink, modifier: Modifier = Modifier, steamy: Boolean = 
             drawCircle(Color(0xFFD9CDB8), 66f, c, style = Stroke(2f))
             val coffee = Color(drink.ring)
             val surface = when (drink) {
-                Drink.ESPRESSO, Drink.FILTER -> Color(0xFF4A2A16)
+                Drink.ESPRESSO, Drink.AMERICANO, Drink.FILTER -> Color(0xFF4A2A16)
                 Drink.TEA -> Color(0xFFB9853E)
                 Drink.COCOA -> Color(0xFF6B3F27)
                 else -> Color(0xFFB07C4C)
@@ -40,7 +40,7 @@ fun CupFromAbove(drink: Drink, modifier: Modifier = Modifier, steamy: Boolean = 
             drawCircle(coffee.copy(alpha = .6f), 55f, c, style = Stroke(5f))
             when (drink) {
                 Drink.ESPRESSO -> drawCircle(Color(0xFFC58B4F), 46f, c)
-                Drink.FILTER, Drink.TEA -> drawCircle(Color.White.copy(alpha = .18f), 18f, c + Offset(-16f, -18f))
+                Drink.AMERICANO, Drink.FILTER, Drink.TEA -> drawCircle(Color.White.copy(alpha = .18f), 18f, c + Offset(-16f, -18f))
                 Drink.COCOA -> for (i in 0..7) drawCircle(Color(0xFFF1E3CF), 6f + i % 3, c + Offset((i * 23 % 50 - 25).toFloat(), (i * 37 % 46 - 23).toFloat()))
                 else -> rosetta(c)
             }

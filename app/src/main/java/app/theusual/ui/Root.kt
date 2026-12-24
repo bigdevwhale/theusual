@@ -81,6 +81,8 @@ class Home(
 
     fun usual(c: Cafe) = Rules.usual(c, visits(c.id))
 
+    fun tried(c: Cafe) = Rules.tried(c, visits(c.id))
+
     /** Away from home: the packet gets the city's stamp. */
     fun away(c: Cafe) = c.city.isNotBlank() && settings.city.isNotBlank() && !c.city.trim().equals(settings.city.trim(), ignoreCase = true)
 

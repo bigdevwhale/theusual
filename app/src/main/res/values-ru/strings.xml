@@ -34,6 +34,7 @@
     </plurals>
 
     <string name="d_espresso">Эспрессо</string>
+    <string name="d_americano">Американо</string>
     <string name="d_filter">Фильтр</string>
     <string name="d_cappuccino">Капучино</string>
     <string name="d_flat_white">Флэт уайт</string>
@@ -101,6 +102,13 @@
     <string name="stamp_yours">своя</string>
     <string name="yours_since">с %s</string>
     <string name="as_usual_q">Как обычно?</string>
+    <string name="line_favourite">♡ любимое: %s</string>
+    <string name="line_next">→ в следующий раз: %s</string>
+    <string name="try_next">хотелось попробовать</string>
+    <string name="try_favourite">любимое</string>
+    <string name="f_besides">Любимое и на следующий раз</string>
+    <string name="f_favourite">Любимое в этой кофейне</string>
+    <string name="f_next">Что попробовать в следующий раз</string>
     <string name="line_spot">место: %s</string>
     <string name="line_barista">бариста: %s</string>
     <string name="nothing_usual">Пока ничего обычного. Закажи одно и то же пару раз — и запишется само.</string>

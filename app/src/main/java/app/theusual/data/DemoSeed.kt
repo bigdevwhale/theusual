@@ -58,6 +58,8 @@ object DemoSeed {
                     pattern = s.pattern.name, palette = s.palette, tags = Tag.join(s.tags), usual = if (ru) s.usualRu else s.usualEn, usualDrink = s.usualDrink?.name.orEmpty(),
                     spot = if (ru) s.spotRu else s.spotEn, barista = if (ru) s.baristaRu else s.baristaEn, story = if (ru) s.storyRu else s.storyEn,
                     addedAt = ago(400.0 - i * 30), seed = 1000L + i * 7L, lat = s.lat, lon = s.lon,
+                    favourite = if (i == 0) (if (ru) "айриш-кофе, по праздникам" else "Irish coffee, on holidays") else "",
+                    next = if (i == 0) (if (ru) "американо с брусникой и пихтой" else "americano with lingonberry and fir") else "",
                     from = if (s.en == "The Cellar") (if (ru) "Аня" else "Anya") else "",
                     fromNote = if (s.en == "The Cellar") (if (ru) "Возьми фильтр на эфиопии и садись на подоконник. Спроси про пластинки :)" else "Get the Ethiopian filter and sit on the windowsill. Ask about the records :)") else "",
                 ),

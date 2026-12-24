@@ -8,6 +8,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -116,9 +118,9 @@ fun VisitScreen(cafeId: Long, h: Home, go: Go) {
             )
             AnimatedContent(stage, transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(200)) }, label = "stage") { s ->
                 when (s) {
-                    Stage.ASK -> Ask(cafe, usual?.first.orEmpty(), { write(usual?.second ?: Drink.OTHER, usual?.first.orEmpty()) }, { stage = Stage.CHOOSE })
-                    Stage.CHOOSE -> Choose(drink, what, { d -> if (what.isBlank() || Drink.entries.any { T.drink(c, it) == what }) what = T.drink(c, d); drink = d }, { what = it }) { write(drink, what) }
-                    Stage.DONE -> Done(visitId, drink, h, go)
+                    Stage.ASK -> Ask(cafe, usual?.first.orEmpty(), { write(usual?.second ?: Drink.OTHER, usual?.first.orEmpty()) }, { stage = Stage.CHOOSE }) { Wishes(cafe, h, usual?.first, ::write) }
+                    Stage.CHOOSE -> Column { Wishes(cafe, h, null, ::write); Choose(drink, what, { d -> if (what.isBlank() || Drink.entries.any { T.drink(c, it) == what }) what = T.drink(c, d); drink = d }, { what = it }) { write(drink, what) } }
+                    Stage.DONE -> Done(cafe, visitId, drink, h, go)
                 }
             }
             Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars).height(24.dp))
@@ -127,7 +129,7 @@ fun VisitScreen(cafeId: Long, h: Home, go: Go) {
 }
 
 @Composable
-private fun Ask(cafe: Cafe, usual: String, yes: () -> Unit, other: () -> Unit) {
+private fun Ask(cafe: Cafe, usual: String, yes: () -> Unit, other: () -> Unit, wishes: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(stringResource(R.string.as_usual_q), fontFamily = Hand, fontSize = 58.sp, color = U.c.amber, modifier = Modifier.rotate(-2f))
         Text(usual, fontFamily = Hand, fontSize = 30.sp, lineHeight = 32.sp, color = U.c.ink, textAlign = TextAlign.Center)
@@ -136,6 +138,29 @@ private fun Ask(cafe: Cafe, usual: String, yes: () -> Unit, other: () -> Unit) {
         PrimaryButton(stringResource(R.string.yes_usual), yes, Modifier.fillMaxWidth())
         Spacer(Modifier.height(10.dp))
         SoftButton(stringResource(R.string.something_else), other, Modifier.fillMaxWidth())
+        wishes()
+    }
+}
+
+/** What they meant to try and what they love here, in handwriting: a tap orders it. Nothing when neither is written. */
+@Composable
+private fun Wishes(cafe: Cafe, h: Home, usual: String?, write: (Drink, String) -> Unit) {
+    val c = ctx()
+    val lines = listOfNotNull(
+        cafe.next.takeIf { it.isNotBlank() && !h.tried(cafe) }?.let { it to R.string.try_next },
+        cafe.favourite.takeIf { it.isNotBlank() && !it.equals(usual, ignoreCase = true) }?.let { it to R.string.try_favourite },
+    )
+    if (lines.isEmpty()) return
+    Column(Modifier.fillMaxWidth().padding(top = 14.dp, start = 20.dp, end = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        lines.forEach { (what, label) ->
+            Column(
+                Modifier.fillMaxWidth().clip(U.RMd).clickable { write(T.drinkIn(c, what), what) }.padding(vertical = 8.dp, horizontal = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(stringResource(label), fontFamily = Mono, fontSize = 12.sp, color = U.c.muted)
+                Text(what, fontFamily = Hand, fontSize = 27.sp, lineHeight = 29.sp, color = U.c.amber, textAlign = TextAlign.Center)
+            }
+        }
     }
 }
 
@@ -157,12 +182,16 @@ private fun Choose(drink: Drink, what: String, pick: (Drink) -> Unit, type: (Str
 
 /** The cup is on the table and its ring is on the page. A line about the day, if you like. */
 @Composable
-private fun Done(visitId: Long, drink: Drink, h: Home, go: Go) {
+private fun Done(cafe: Cafe, visitId: Long, drink: Drink, h: Home, go: Go) {
     val c = ctx()
     var with by rememberSaveable { mutableStateOf("") }
     var note by rememberSaveable { mutableStateOf("") }
     var price by rememberSaveable { mutableStateOf("") }
+    // Still to be tried stays in the field; once tried it's empty, ready for the next one.
+    val waiting = if (h.tried(cafe)) "" else cafe.next
+    var next by rememberSaveable { mutableStateOf<String?>(null) }
     fun save() {
+        next?.let { n -> if (n.trim() != waiting) c.container.write { diary.next(cafe.id, n) } }
         val p = price.filter { it.isDigit() }.toIntOrNull()
         if (with.isNotBlank() || note.isNotBlank() || p != null) c.container.write {
             diary.editVisit(visitId) { it.copy(with = with.trim(), note = note.trim(), price = p ?: it.price) }
@@ -187,6 +216,8 @@ private fun Done(visitId: Long, drink: Drink, h: Home, go: Go) {
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = U.c.amber, unfocusedBorderColor = U.c.line, focusedLabelColor = U.c.amber, unfocusedLabelColor = U.c.faint, cursorColor = U.c.amber, focusedContainerColor = U.c.surface, unfocusedContainerColor = U.c.surface),
             )
         }
+        Spacer(Modifier.height(8.dp))
+        Field(next ?: waiting, { next = it }, stringResource(R.string.f_next))
         Spacer(Modifier.height(18.dp))
         SoftButton(stringResource(R.string.by_the_window_btn), { save(); go.window(visitId) }, Modifier.fillMaxWidth(), icon = Icons.Rounded.WbTwilight)
         Spacer(Modifier.height(10.dp))

@@ -54,6 +54,7 @@ object T {
     fun drink(c: Context, d: Drink): String = c.getString(
         when (d) {
             Drink.ESPRESSO -> R.string.d_espresso
+            Drink.AMERICANO -> R.string.d_americano
             Drink.FILTER -> R.string.d_filter
             Drink.CAPPUCCINO -> R.string.d_cappuccino
             Drink.FLAT_WHITE -> R.string.d_flat_white
@@ -64,6 +65,9 @@ object T {
             Drink.OTHER -> R.string.d_other
         },
     )
+
+    /** The drink behind an order in the owner's words. */
+    fun drinkIn(c: Context, words: String): Drink = app.theusual.domain.Rules.drinkIn(words, Drink.entries.associateWith { drink(c, it) })
 
     fun tag(c: Context, t: Tag): String = c.getString(
         when (t) {

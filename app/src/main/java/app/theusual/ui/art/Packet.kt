@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -102,7 +103,7 @@ private fun DrawScope.packet(look: PacketLook, m: TextMeasurer, d: Density, ghos
     if (look.state == PacketState.GHOST) {
         drawPath(shape, ghostInk.copy(alpha = .06f))
         drawPath(shape, ghostInk.copy(alpha = .8f), style = Stroke(1.8f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 5f))))
-        val name = m.measure(look.name, TextStyle(fontFamily = Hand, fontSize = u(26f), color = ghostInk), overflow = TextOverflow.Ellipsis, maxLines = 2,
+        val name = m.measure(look.name, TextStyle(fontFamily = Hand, fontSize = u(26f), color = ghostInk, textAlign = TextAlign.Center), overflow = TextOverflow.Ellipsis, maxLines = 2,
             constraints = Constraints(maxWidth = ((PW - 20f) * k).toInt()))
         scaleDown(k) { drawText(name, topLeft = Offset((PW * k - name.size.width) / 2f, PH * k * .36f - name.size.height / 2f)) }
         if (look.sub.isNotEmpty()) {
@@ -147,7 +148,7 @@ private fun DrawScope.packet(look: PacketLook, m: TextMeasurer, d: Density, ghos
     val c = Offset(PW / 2, PH * .42f)
     drawCircle(Color(0xFFFBF3E2), PW * .32f, c)
     drawCircle(ink, PW * .32f, c, style = Stroke(1.6f))
-    val name = m.measure(look.name.uppercase(), TextStyle(fontFamily = Mono, fontWeight = FontWeight.Bold, fontSize = u(if (look.name.length > 8) 12f else 15f), color = ink),
+    val name = m.measure(look.name.uppercase(), TextStyle(fontFamily = Mono, fontWeight = FontWeight.Bold, fontSize = u(if (look.name.length > 8) 12f else 15f), color = ink, textAlign = TextAlign.Center),
         maxLines = 2, overflow = TextOverflow.Ellipsis, constraints = Constraints(maxWidth = (PW * .58f * k).toInt()))
     val sub = look.sub.takeIf { it.isNotEmpty() }?.let {
         m.measure(it, TextStyle(fontFamily = Hand, fontSize = u(18f), color = Color(0xFFA8392B)), maxLines = 1, overflow = TextOverflow.Ellipsis,

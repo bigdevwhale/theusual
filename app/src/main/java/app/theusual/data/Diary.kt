@@ -22,9 +22,11 @@ data class CafeDraft(
     val sketch: String? = null,
     val lat: Double? = null,
     val lon: Double? = null,
+    val favourite: String = "",
+    val next: String = "",
 ) {
     companion object {
-        fun of(c: Cafe) = CafeDraft(c.name, c.address, c.city, c.sub, c.patternOf, c.palette, c.usual, c.usualDrinkOf, c.spot, c.barista, c.tagsOf, c.story, c.sketch, c.lat, c.lon)
+        fun of(c: Cafe) = CafeDraft(c.name, c.address, c.city, c.sub, c.patternOf, c.palette, c.usual, c.usualDrinkOf, c.spot, c.barista, c.tagsOf, c.story, c.sketch, c.lat, c.lon, c.favourite, c.next)
     }
 }
 
@@ -38,6 +40,7 @@ class Diary(private val context: Context, private val db: DiaryDatabase) {
             pattern = d.pattern.name, palette = d.palette, usual = d.usual.trim(), usualDrink = d.usualDrink?.name.orEmpty(),
             spot = d.spot.trim(), barista = d.barista.trim(), tags = Tag.join(d.tags), story = d.story.trim(),
             sketch = d.sketch, addedAt = now, seed = Random.nextLong(), lat = d.lat, lon = d.lon,
+            favourite = d.favourite.trim(), next = d.next.trim(), nextAt = now,
         ),
     )
 
@@ -49,10 +52,18 @@ class Diary(private val context: Context, private val db: DiaryDatabase) {
                 name = d.name.trim(), address = d.address.trim(), city = d.city.trim(), sub = d.sub.trim(),
                 pattern = d.pattern.name, palette = d.palette, usual = d.usual.trim(), usualDrink = d.usualDrink?.name.orEmpty(),
                 spot = d.spot.trim(), barista = d.barista.trim(), tags = Tag.join(d.tags), story = d.story.trim(), sketch = d.sketch,
-                lat = d.lat, lon = d.lon,
-            ),
+                lat = d.lat, lon = d.lon, favourite = d.favourite.trim(),
+            ).wanting(d.next),
         )
     }
+
+    /** What to try next time; written again (the same or another), it's no longer struck out. */
+    suspend fun next(id: Long, what: String) {
+        val c = dao.cafe(id) ?: return
+        dao.update(c.copy(next = what.trim(), nextAt = System.currentTimeMillis()))
+    }
+
+    private fun Cafe.wanting(what: String) = if (what.trim() == next) this else copy(next = what.trim(), nextAt = System.currentTimeMillis())
 
     /** A cup: one more ring on the page. */
     suspend fun visit(cafeId: Long, drink: Drink, what: String, price: Int? = null, with: String = "", note: String = "", at: Long = System.currentTimeMillis()): Long =

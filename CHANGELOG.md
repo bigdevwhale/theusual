@@ -6,6 +6,22 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- **Favourite and next time (#4):** besides the usual, a café's page keeps your favourite there and what to try next time. Both wait under «The usual?», one tap orders either; once tried, the line is struck out, and the next one can be written down right over the cup.
+- **Americano (#3)** among the drinks, with a ring of its own colour.
+
+### Fixed
+- A long order is no longer cut off on the receipt: it takes as many lines as it needs (#1).
+- A café's name in two lines stands in the middle of the packet's label, not at its left edge (#2).
+
+<!-- tg
+Кроме «как обычно» у кофейни теперь есть «любимое» и «в следующий раз»: заказать можно одним нажатием, а попробованное вычёркивается
+В списке напитков появился американо
+Длинные названия напитков видны в чеке целиком, а название кофейни в две строки стоит по центру этикетки
+-->
+
 ## [1.0.1] - 2026-10-25
 
 ### Added

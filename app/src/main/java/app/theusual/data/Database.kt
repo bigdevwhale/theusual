@@ -2,6 +2,7 @@ package app.theusual.data
 
 import android.content.Context
 import androidx.room.AutoMigration
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.Flow
 /** What was in the cup, and so the colour of the ring it leaves on the page. */
 enum class Drink(val ring: Long) {
     ESPRESSO(0xFF3D2213),
+    AMERICANO(0xFF54301A),
     FILTER(0xFF6B3B1F),
     CAPPUCCINO(0xFF93603A),
     FLAT_WHITE(0xFFA5774B),
@@ -57,7 +59,8 @@ enum class Tag {
  * [usual] is "the usual" in the owner's words ("flat white on oat, no sugar"), [usualDrink] the
  * kind of cup behind it. [spot] is where they like to sit, [barista] who makes it. A café [from] a
  * friend (with their [fromNote]) waits on the board as a dashed "want to go" packet until the
- * first visit. A café that shut keeps its page: [closedAt] and a last line, [farewell].
+ * first visit. [favourite] is what they love there, however rarely they order it; [next] is what to
+ * try next time, struck out on the page once a cup of it is written down. A café that shut keeps its page: [closedAt] and a last line, [farewell].
  */
 @Entity(tableName = "cafes")
 data class Cafe(
@@ -87,6 +90,10 @@ data class Cafe(
     /** Where it is on the map; null until it's put there. */
     val lat: Double? = null,
     val lon: Double? = null,
+    @ColumnInfo(defaultValue = "") val favourite: String = "",
+    @ColumnInfo(defaultValue = "") val next: String = "",
+    /** When [next] was written: only a cup after that counts as tried. */
+    @ColumnInfo(defaultValue = "0") val nextAt: Long = 0,
 ) {
     val patternOf: Pattern get() = Pattern.of(pattern)
     val tagsOf: Set<Tag> get() = Tag.parse(tags)
@@ -163,7 +170,7 @@ interface DiaryDao {
     }
 }
 
-@Database(entities = [Cafe::class, Visit::class], version = 2, exportSchema = true, autoMigrations = [AutoMigration(from = 1, to = 2)])
+@Database(entities = [Cafe::class, Visit::class], version = 3, exportSchema = true, autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)])
 abstract class DiaryDatabase : RoomDatabase() {
     abstract fun dao(): DiaryDao
 

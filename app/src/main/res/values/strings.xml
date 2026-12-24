@@ -29,6 +29,7 @@
     </plurals>
 
     <string name="d_espresso">Espresso</string>
+    <string name="d_americano">Americano</string>
     <string name="d_filter">Filter</string>
     <string name="d_cappuccino">Cappuccino</string>
     <string name="d_flat_white">Flat white</string>
@@ -96,6 +97,13 @@
     <string name="stamp_yours">yours</string>
     <string name="yours_since">since %s</string>
     <string name="as_usual_q">The usual?</string>
+    <string name="line_favourite">♡ favourite: %s</string>
+    <string name="line_next">→ next time: %s</string>
+    <string name="try_next">to try next time</string>
+    <string name="try_favourite">favourite</string>
+    <string name="f_besides">Favourite and next time</string>
+    <string name="f_favourite">Your favourite here</string>
+    <string name="f_next">What to try next time</string>
     <string name="line_spot">spot: %s</string>
     <string name="line_barista">barista: %s</string>
     <string name="nothing_usual">Nothing usual yet. Order the same thing a couple of times and it writes itself down.</string>

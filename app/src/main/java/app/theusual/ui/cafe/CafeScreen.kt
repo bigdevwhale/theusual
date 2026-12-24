@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.theusual.R
@@ -242,6 +243,17 @@ private fun LeftPage(cafe: Cafe, h: Home, visits: List<Visit>, go: Go) {
             if (lines.isEmpty()) Text(stringResource(R.string.nothing_usual), fontFamily = Hand, fontSize = 21.sp, lineHeight = 23.sp, color = U.c.penSoft)
             lines.forEach { Text("→ $it", fontFamily = Hand, fontSize = 24.sp, lineHeight = 27.sp, color = U.c.pen, modifier = Modifier.padding(start = 10.dp)) }
         }
+        if (cafe.favourite.isNotBlank() || cafe.next.isNotBlank()) {
+            Spacer(Modifier.height(10.dp))
+            if (cafe.favourite.isNotBlank()) Text(stringResource(R.string.line_favourite, cafe.favourite), fontFamily = Hand, fontSize = 24.sp, lineHeight = 27.sp, color = U.c.red, modifier = Modifier.padding(start = 10.dp))
+            if (cafe.next.isNotBlank()) {
+                val tried = h.tried(cafe)
+                Text(
+                    stringResource(R.string.line_next, cafe.next), fontFamily = Hand, fontSize = 24.sp, lineHeight = 27.sp, color = if (tried) U.c.penSoft else U.c.teal,
+                    textDecoration = if (tried) TextDecoration.LineThrough else null, modifier = Modifier.padding(start = 10.dp),
+                )
+            }
+        }
         if (cafe.tagsOf.isNotEmpty()) {
             Spacer(Modifier.height(16.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -303,8 +315,8 @@ private fun ReceiptLine(v: Visit, h: Home) {
     Column(Modifier.padding(horizontal = 40.dp).fillMaxWidth().background(Color(0xFFFDFAF2)).padding(horizontal = 16.dp, vertical = 6.dp)) {
         Row {
             Text(T.stamp(v.at), fontFamily = Mono, fontSize = 12.sp, color = U.c.penSoft, modifier = Modifier.width(76.dp))
-            Text(v.what.ifBlank { T.drink(c, v.drinkOf) }, fontFamily = Mono, fontSize = 12.sp, color = U.c.pen, modifier = Modifier.weight(1f), maxLines = 1)
-            if (v.price != null && v.price > 0) Text(T.price(v.price, h.settings.currency), fontFamily = Mono, fontSize = 12.sp, color = U.c.pen)
+            Text(v.what.ifBlank { T.drink(c, v.drinkOf) }, fontFamily = Mono, fontSize = 12.sp, color = U.c.pen, modifier = Modifier.weight(1f))
+            if (v.price != null && v.price > 0) Text(T.price(v.price, h.settings.currency), fontFamily = Mono, fontSize = 12.sp, color = U.c.pen, maxLines = 1, modifier = Modifier.padding(start = 10.dp))
         }
         val extra = listOfNotNull(
             v.with.takeIf { it.isNotBlank() }?.let { c.getString(R.string.with_who, it) },
